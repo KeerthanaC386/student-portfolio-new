@@ -1,0 +1,243 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Student Developer Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky nav, split hero with orbiting portrait, stacked sections. Deliberately dark only. */
+:root{color-scheme:dark;--bg:#05060f;--navy:#0b1030;--ink:#eef0ff;--mute:#a7acd0;--violet:#8b5cf6;--blue:#2f8cff;--glass:rgba(255,255,255,.045);--line:rgba(160,170,255,.16);--grad:linear-gradient(100deg,var(--violet),var(--blue));--display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:radial-gradient(900px 600px at 85% 0,rgba(139,92,246,.2),transparent 70%),radial-gradient(800px 600px at 0 30%,rgba(47,140,255,.14),transparent 70%),linear-gradient(180deg,var(--bg),var(--navy) 50%,var(--bg));color:var(--ink);font:16px/1.65 var(--body);overflow-x:hidden}
+.wrap{max-width:1140px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:28px}
+h3{font-size:1.15rem}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+section{padding-block:64px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(5,6,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:12px;gap:12px}
+.logo{font:700 1.15rem var(--display);text-decoration:none}
+.links{display:flex;gap:22px}.links a{text-decoration:none;color:var(--mute);font-size:.9rem}.links a:hover{color:var(--ink)}
+#menu{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 .92rem var(--body);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 28px rgba(47,140,255,.28)}
+.btn.primary{background:var(--grad);border:0;box-shadow:0 6px 30px rgba(139,92,246,.4);color:#fff}
+.btn.todo{border-style:dashed;color:var(--mute)}
+.hero{overflow:clip;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-block:72px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(2.5rem,7vw,4.8rem);overflow-wrap:anywhere}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin:14px 0 6px;font:500 1.1rem var(--display)}
+.typed{font:700 clamp(1.3rem,3.4vw,1.9rem) var(--display);min-height:1.5em}
+.typed i{display:inline-block;width:3px;height:1em;background:var(--blue);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+.intro{color:var(--mute);max-width:60ch;margin:12px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.orbit{position:relative;width:min(320px,100%);aspect-ratio:1;margin:auto}
+.orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line);animation:spin 18s linear infinite}
+.ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 20px 6px rgba(47,140,255,.7)}
+.ring.two{inset:8%!important;animation-duration:11s!important;animation-direction:reverse!important}
+.two::after{background:var(--violet)!important;box-shadow:0 0 20px 6px rgba(139,92,246,.7)!important}
+.photo{position:absolute;inset:16%;border-radius:50%;overflow:hidden;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#1a1f55,#25134a);box-shadow:0 0 80px rgba(139,92,246,.45);color:var(--mute);font-size:.85rem;animation:float 6s ease-in-out infinite}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo svg{width:46%;display:block;margin:auto}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(12px);min-width:0;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.65);box-shadow:0 18px 45px rgba(76,60,220,.28)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+.about p{color:var(--mute);margin-bottom:14px;max-width:65ch}
+.about ul{list-style:none;margin:0;align-self:start}
+.about li{padding:12px 0;border-bottom:1px solid var(--line)}
+.skills{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:rgba(47,140,255,.09);font-size:.82rem}
+.projects{display:grid;gap:20px;grid-template-columns:repeat(6,1fr)}
+.project{grid-column:span 2;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.project:nth-child(-n+2){grid-column:span 3}
+.art{height:160px;overflow:hidden;background:linear-gradient(135deg,#141a4d,#2b1357)}
+.art>*{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.project:hover .art>*{transform:scale(1.07)}
+.pbody{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pbody p{color:var(--mute);font-size:.93rem}
+.pbody .chips{margin:0}.pbody .row{margin-top:auto;padding-top:6px}
+.pbody .btn{padding:8px 14px;font-size:.84rem}
+.timeline{border-left:2px solid var(--violet);margin-left:8px;padding-left:26px}
+.timeline .card{position:relative}
+.timeline .card::before{content:"";position:absolute;left:-35px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--blue);box-shadow:0 0 18px var(--blue)}
+.timeline .card:hover{transform:none}
+.sub{color:var(--mute);font-size:.9rem;margin-top:6px}
+.contact{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.val{overflow-wrap:anywhere;user-select:all}
+.assist{max-width:760px}
+#log{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.msg{padding:10px 14px;border-radius:14px;background:rgba(139,92,246,.16);max-width:90%;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:rgba(47,140,255,.22)}
+form{display:flex;gap:10px;margin-top:14px}
+input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font:inherit}
+dialog{background:var(--navy);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(520px,calc(100% - 32px));padding:26px}
+dialog::backdrop{background:rgba(2,3,10,.75);backdrop-filter:blur(4px)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#1b2060;border:1px solid var(--blue);padding:11px 18px;border-radius:12px;z-index:40;font-size:.9rem}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:.88rem}
+.in{animation:rise .7s ease both}
+@keyframes rise{from{opacity:.25;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:900px){
+ .projects{grid-template-columns:repeat(2,1fr)}.project,.project:nth-child(-n+2){grid-column:span 1}.project:first-child{grid-column:span 2}
+ #menu{display:inline-flex}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+ .links.open{display:flex}.links a{padding:9px 0}
+}
+@media(max-width:700px){.hero,.about{grid-template-columns:1fr}.hero{padding-block:36px}.orbit{width:min(260px,100%);order:-1}.projects{grid-template-columns:1fr}.project:first-child{grid-column:span 1}section{padding-block:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<header><nav class="wrap" aria-label="Main">
+<a class="logo grad" href="#home" id="logo">Portfolio</a>
+<div class="links" id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#assistant">Ask</a><a href="#contact">Contact</a></div>
+<button class="btn" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+</nav></header>
+
+<main class="wrap">
+<div class="hero" id="home">
+ <div class="in">
+  <h1>Hi, I'm <span class="grad" id="name"></span></h1>
+  <p class="role" id="role"></p>
+  <p class="typed" aria-hidden="true"><span class="grad" id="typed">Aspiring Developer</span><i></i></p>
+  <p class="intro" id="intro"></p>
+  <div class="row"><a class="btn primary" href="#projects">View My Projects</a><a class="btn" id="resume" href="#home">Download Resume</a></div>
+ </div>
+ <div class="orbit"><span class="ring"></span><span class="ring two"></span><div class="photo" id="photo"></div></div>
+</div>
+
+<section id="about"><h2>About me</h2><div class="about">
+ <div>
+  <p>I'm in the 3rd year of my Computer Science Engineering degree. I'm drawn to software development and to emerging technologies such as artificial intelligence and IoT.</p>
+  <p>I enjoy learning by building, and I want my projects to work on real-world problems. I'm working to get better at both my technical skills and the way I approach problems.</p>
+  <p>I'm interested in internships and early career opportunities where I can contribute and keep learning.</p>
+ </div>
+ <ul class="card"><li>3rd-year CSE student</li><li>Software development and emerging tech</li><li>Learning through real-world projects</li><li>Interested in internships and career opportunities</li><li style="border:0">Committed to sharper problem solving</li></ul>
+</div></section>
+
+<section id="skills"><h2>Technical skills</h2><div class="grid skills" id="skillGrid"></div></section>
+<section id="projects"><h2>Projects</h2><div class="projects" id="projectGrid"></div></section>
+<section id="education"><h2>Education</h2><div class="timeline" id="eduList"></div></section>
+<section id="experience"><h2>Certifications and internships</h2><div class="grid" id="expGrid"></div></section>
+
+<section id="assistant"><h2>Ask about me</h2><div class="card assist">
+ <p class="sub">A quick guide that matches keywords in your question to the details on this page.</p>
+ <div id="log" aria-live="polite"><div class="msg">Ask about skills, projects, education, internships or contact details.</div></div>
+ <div class="row" id="quick"></div>
+ <form id="ask"><input id="q" aria-label="Your question" placeholder="e.g. Do you know Python?" autocomplete="off"><button class="btn primary">Ask</button></form>
+</div></section>
+
+<section id="contact"><h2>Get in touch</h2><div class="grid" id="contactGrid"></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="dlg"><h3 id="dTitle"></h3><p class="sub" id="dText"></p><div class="chips" id="dTags"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ============ EDIT YOUR DETAILS HERE ============
+   Leave a link as "" until you have it. */
+const PROFILE = {
+  name: "[Your Name]",
+  role: "Computer Science Engineering Student | Aspiring Software Developer",
+  intro: "I am a passionate Computer Science Engineering student interested in software development, artificial intelligence, IoT, and emerging technologies. I enjoy learning new technologies, solving problems, and building innovative projects.",
+  photo: "",    // e.g. "profile.jpg"
+  resume: "",   // e.g. "resume.pdf"
+  typed: ["Aspiring Developer","Tech Enthusiast","Problem Solver","Future Innovator"],
+  skills: {
+    "Programming languages": ["Java","Python","C"],
+    "Core subjects": ["Data Structures and Algorithms","Object-Oriented Programming","DBMS","Operating Systems"],
+    "Technologies": ["Internet of Things (IoT)","Artificial Intelligence","Machine Learning","Embedded Systems"],
+    "Tools": ["Git and GitHub","VS Code","Tinkercad","Oracle SQL"]
+  },
+  // Check every description and tag against what you actually built.
+  projects: [
+    {title:"CrackAura", desc:"[Add what CrackAura does, the problem it addresses and your role.]", tech:["[Add technologies]"], icon:"spark", image:"", demo:"", github:""},
+    {title:"Air and Noise Pollution Monitoring System Using IoT", desc:"An IoT system for monitoring air quality and noise levels.", tech:["IoT","[Add sensors and board]"], icon:"wave", image:"", demo:"", github:""},
+    {title:"IoT-Based Weather Reporting System", desc:"An IoT system for collecting and reporting weather conditions.", tech:["IoT","[Add sensors and board]"], icon:"cloud", image:"", demo:"", github:""},
+    {title:"IoT-Based Anti-Theft Flooring System", desc:"An IoT security concept that uses the floor to help detect intrusion.", tech:["IoT","[Add sensors and board]"], icon:"shield", image:"", demo:"", github:""},
+    {title:"IoT Garbage Monitoring System", desc:"An IoT system for monitoring the status of garbage bins.", tech:["IoT","[Add sensors and board]"], icon:"bin", image:"", demo:"", github:""}
+  ],
+  education: [{degree:"Bachelor of Engineering / Technology in Computer Science Engineering", year:"Currently in 3rd Year", college:"[Your College Name]", cgpa:"[Your CGPA]"}],
+  // Add real entries only. Delete a placeholder you don't need.
+  certifications: [{title:"[Certification name]", meta:"[Issuer] · [Month Year]", link:""}],
+  internships: [{title:"[Internship role]", meta:"[Organisation] · [Duration]. Delete this card if you have none yet.", link:""}],
+  contact: {Email:"[your.email@example.com]", LinkedIn:"[your LinkedIn URL]", GitHub:"[your GitHub URL]"}
+};
+/* ============ END OF EDITABLE DETAILS ============ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let timer;
+function toast(t){ $('toast').textContent=t; $('toast').hidden=false; clearTimeout(timer); timer=setTimeout(()=>$('toast').hidden=true,3500); }
+
+$('name').textContent=PROFILE.name; $('role').textContent=PROFILE.role; $('intro').textContent=PROFILE.intro;
+if(!PROFILE.name.startsWith('[')){ $('logo').textContent=PROFILE.name; document.title=PROFILE.name+' | Portfolio'; }
+$('photo').innerHTML = PROFILE.photo ? `<img src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` :
+ '<div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="22" r="12"/><path d="M10 58c2-14 11-20 22-20s20 6 22 20"/></svg>Your photo</div>';
+const r=$('resume');
+if(PROFILE.resume){ r.href=PROFILE.resume; r.setAttribute('download',''); }
+else r.onclick=e=>{e.preventDefault();toast('Resume not added yet. Set "resume" in PROFILE.')};
+
+$('skillGrid').innerHTML=Object.entries(PROFILE.skills).map(([k,v])=>`<div class="card"><h3>${esc(k)}</h3><div class="chips">${v.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>`).join('');
+
+const icons={spark:'<path d="M0-34 9-9 34 0 9 9 0 34-9 9-34 0-9-9Z"/>',wave:'<path d="M-50 0h15l10-28 15 56 14-44 11 28 8-12h27"/>',cloud:'<path d="M-28 18a18 18 0 0 1 3-36 25 25 0 0 1 47 5 16 16 0 0 1 2 31ZM-16 30l-5 10M4 30l-5 10M24 30l-5 10"/>',shield:'<path d="M0-38 31-26v22C31 18 17 31 0 39-17 31-31 18-31-4v-22ZM-13 0l9 10 18-20"/>',bin:'<path d="M-30-22h60M-12-22v-10h24v10M-23-22l5 58h36l5-58M-8-8v30M8-8v30"/>'};
+const art=p=>p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}">`:`<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#7f8cff" stroke-opacity=".25"><path d="M0 40h90l25 25h40M320 120h-80l-25-25h-40M0 125h60l20-20M320 35h-70l-18 18"/><circle cx="160" cy="80" r="54"/><circle cx="160" cy="80" r="70" stroke-dasharray="3 7"/></g><g transform="translate(160 80)" fill="none" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${icons[p.icon]||icons.spark}</g></svg>`;
+const linkBtn=(url,label,cls='')=>url?`<a class="btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`:`<button type="button" class="btn todo" data-todo="${label} link not added yet.">${label}</button>`;
+$('projectGrid').innerHTML=PROFILE.projects.map((p,i)=>`<article class="card project"><div class="art">${art(p)}</div><div class="pbody"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="chips">${p.tech.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><div class="row">${p.demo?linkBtn(p.demo,'View Project','primary'):`<button type="button" class="btn primary" data-view="${i}">View Project</button>`}${linkBtn(p.github,'GitHub')}</div></div></article>`).join('');
+
+$('eduList').innerHTML=PROFILE.education.map(e=>`<div class="card"><p class="grad" style="font-weight:600">${esc(e.year)}</p><h3>${esc(e.degree)}</h3><p class="sub">${esc(e.college)}</p><p class="sub">CGPA: ${esc(e.cgpa)}</p></div>`).join('');
+$('expGrid').innerHTML=[['Certification',PROFILE.certifications],['Internship',PROFILE.internships]].flatMap(([k,l])=>l.map(c=>`<div class="card"><span class="chip">${k}</span><h3 style="margin-top:14px">${esc(c.title)}</h3><p class="sub">${esc(c.meta)}</p>${c.link?`<p style="margin-top:14px">${linkBtn(c.link,'View')}</p>`:''}</div>`)).join('');
+$('contactGrid').innerHTML=Object.entries(PROFILE.contact).map(([k,v])=>`<div class="card"><div class="contact"><h3>${esc(k)}</h3><button type="button" class="btn" data-copy="${esc(v)}">Copy</button></div><p class="sub val">${esc(v)}</p></div>`).join('');
+$('foot').textContent=`© ${new Date().getFullYear()} ${PROFILE.name}`;
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-todo],[data-view],[data-copy]'); if(!b) return;
+  if(b.dataset.todo) toast(b.dataset.todo);
+  else if(b.dataset.view){ const p=PROFILE.projects[b.dataset.view]; $('dTitle').textContent=p.title; $('dText').textContent=p.desc; $('dTags').innerHTML=p.tech.map(t=>`<span class="chip">${esc(t)}</span>`).join(''); $('dlg').showModal(); }
+  else { const fail=()=>toast('Copy unavailable. Select the text instead.'); navigator.clipboard?navigator.clipboard.writeText(b.dataset.copy).then(()=>toast('Copied'),fail):fail(); }
+});
+
+const menu=$('menu'), links=$('links');
+const setMenu=o=>{links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!links.classList.contains('open'));
+links.onclick=()=>setMenu(false);
+
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let w=0,n=PROFILE.typed[0].length,del=true;
+  (function tick(){
+    const word=PROFILE.typed[w]; $('typed').textContent=word.slice(0,n);
+    let wait=del?40:80;
+    if(!del&&n===word.length){del=true;wait=1600}
+    else if(del&&n===0){del=false;w=(w+1)%PROFILE.typed.length}
+    else n+=del?-1:1;
+    setTimeout(tick,wait);
+  })();
+}
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+  document.querySelectorAll('section').forEach(s=>io.observe(s));
+}
+
+function answer(q){
+  q=q.toLowerCase(); const all=Object.values(PROFILE.skills).flat();
+  const hit=all.filter(s=>s.toLowerCase().split(/[^a-z]+/).concat(s.toLowerCase()).some(t=>(t.length>2||t==='c')&&!['and','of','things','object','data','systems'].includes(t)&&new RegExp('\\b'+t.replace(/[()]/g,'\\$&')+'(?![a-z])').test(q)));
+  if(/project|built|crackaura/.test(q)) return 'Projects: '+PROFILE.projects.map(p=>p.title).join('; ')+'.';
+  if(/intern|certif|experience/.test(q)) return 'See the Certifications and internships section for current entries.';
+  if(/contact|email|reach|linkedin|hire/.test(q)) return Object.entries(PROFILE.contact).map(([k,v])=>k+': '+v).join(' · ');
+  if(/educat|college|cgpa|degree|study|year/.test(q)){const e=PROFILE.education[0];return `${e.degree}. ${e.year}. College: ${e.college}. CGPA: ${e.cgpa}.`}
+  if(hit.length) return 'Yes, this portfolio lists: '+hit.join(', ')+'.';
+  if(/skill|language|tool|tech/.test(q)) return 'Skills: '+all.join(', ')+'.';
+  return "I couldn't match that to anything on this page. Try skills, projects, education or contact.";
+}
+function ask(q){ [[q,'msg me'],[answer(q),'msg']].forEach(([t,c])=>{const d=document.createElement('div');d.className=c;d.textContent=t;$('log').appendChild(d)}); $('log').scrollTop=$('log').scrollHeight; }
+$('ask').onsubmit=e=>{e.preventDefault();const v=$('q').value.trim();if(v){ask(v);$('q').value=''}};
+['Skills','Projects','Education','Contact'].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t;b.onclick=()=>ask(t);$('quick').appendChild(b)});
+</script>
+
+</body></html>
